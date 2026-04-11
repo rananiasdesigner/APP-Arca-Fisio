@@ -1,0 +1,63 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile information",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID" },
+        "name": { "type": "string", "description": "Full name" },
+        "email": { "type": "string", "format": "email" },
+        "role": { "type": "string", "enum": ["patient", "admin"], "description": "User role" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "name", "email", "role"]
+    },
+    "Appointment": {
+      "title": "Appointment",
+      "description": "Scheduled physiotherapy session",
+      "type": "object",
+      "properties": {
+        "patientId": { "type": "string", "description": "Reference to User UID" },
+        "professionalId": { "type": "string", "description": "Reference to Admin UID" },
+        "date": { "type": "string", "format": "date-time", "description": "Scheduled date and time" },
+        "status": { "type": "string", "enum": ["pending", "confirmed", "cancelled", "completed"] },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["patientId", "date", "status"]
+    },
+    "Report": {
+      "title": "Clinical Report",
+      "description": "Evolution and details of a treatment session",
+      "type": "object",
+      "properties": {
+        "patientId": { "type": "string", "description": "Reference to User UID" },
+        "appointmentId": { "type": "string", "description": "Reference to Appointment ID" },
+        "date": { "type": "string", "format": "date-time" },
+        "description": { "type": "string", "description": "General description" },
+        "evolution": { "type": "string", "description": "Patient evolution" },
+        "recommendations": { "type": "string", "description": "Home care recommendations" },
+        "professionalId": { "type": "string", "description": "Reference to Admin UID" }
+      },
+      "required": ["patientId", "date", "description"]
+    },
+    "AgendaSlot": {
+      "title": "Agenda Slot",
+      "description": "Available time slot for appointments",
+      "type": "object",
+      "properties": {
+        "professionalId": { "type": "string" },
+        "date": { "type": "string", "format": "date-time" },
+        "isAvailable": { "type": "boolean" }
+      },
+      "required": ["date", "isAvailable"]
+    }
+  },
+  "firestore": {
+    "/users/{uid}": { "schema": "User", "description": "User profiles" },
+    "/appointments/{appointmentId}": { "schema": "Appointment", "description": "Session bookings" },
+    "/reports/{reportId}": { "schema": "Report", "description": "Clinical evolution reports" },
+    "/agenda/{slotId}": { "schema": "AgendaSlot", "description": "Available slots" }
+  }
+}
